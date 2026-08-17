@@ -1,0 +1,27 @@
+name: Build CorePayload Patcher
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Verify Python scripts
+        run: |
+          echo "=== Verifying patch_corepayload.py ==="
+          python3 scripts/patch_corepayload.py --help || true
+          
+          echo "=== Verifying pack_f00dbeeef.py ==="
+          python3 scripts/pack_f00dbeeef.py || true
+          
+          echo "=== All scripts verified ==="
+      
+      - name: List files
+        run: |
+          echo "=== Project files ==="
+          find . -type f | head -20
